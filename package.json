@@ -4,7 +4,7 @@
   "publisher": "itsukaorg",
   "repository": "https://github.com/itsuka-org/codex-commit",
   "description": "Generate commit messages and branch names from your Git diff with Codex, right inside VS Code.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "license": "MIT",
   "icon": "media/cc_icon.png",
   "engines": {
@@ -81,23 +81,27 @@
           "scope": "resource",
           "enum": [
             "",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-6.2-astra",
+            "gpt-6.1-terra",
+            "gpt-6.1-sol",
             "gpt-6-astra",
             "gpt-6-sol",
             "gpt-6-luna",
-            "gpt-5.6-sol",
-            "gpt-5.6-terra",
-            "gpt-5.6-luna",
-            "gpt-5.5"
+            "gpt-5.6-luna"
           ],
           "enumDescriptions": [
             "Default (Codex CLI default; effort also uses codex CLI/model default)",
-            "Most capable model for complex reasoning, coding, computer use, and research. Effort: low, medium, high, xhigh, max, ultra.",
-            "Built for complex coding and agentic workflows. Effort: low, medium, high, xhigh, max, ultra.",
-            "Efficient model for focused, repeatable work. Effort: low, medium, high, xhigh, max.",
-            "Flagship GPT-5.6 model for complex coding, computer use, research, and cybersecurity. Effort: low, medium, high, xhigh, max, ultra.",
-            "Balanced GPT-5.6 model for everyday work. Effort: low, medium, high, xhigh, max, ultra.",
-            "Fast and affordable GPT-5.6 model for clear, repeatable work. Effort: low, medium, high, xhigh, max.",
-            "Previous-generation model; retires from Codex with ChatGPT sign-in on October 14, 2026. Effort: low, medium, high, xhigh."
+            "Advanced reasoning and complex coding tasks. Effort: low, medium, high, xhigh, max, ultra, persistent.",
+            "Fast model for coding and everyday work. Effort: low, medium, high, xhigh, max, ultra.",
+            "Previous-generation Astra for complex coding and professional work. Effort: low, medium, high, xhigh, max, ultra.",
+            "Efficient model for visual understanding and computer use. Effort: low, medium, high, xhigh, max, ultra.",
+            "Previous-generation Sol for coding and everyday work. Effort: low, medium, high, xhigh, max, ultra.",
+            "Earlier Astra for complex coding and professional work. Effort: low, medium, high, xhigh, max, ultra.",
+            "Legacy model for coding and everyday work. Effort: low, medium, high, xhigh, max, ultra.",
+            "Fast, affordable model for focused tasks. Effort: low, medium, high, xhigh, max.",
+            "Legacy model for simpler tasks. Effort: low, medium, high, xhigh, max."
           ],
           "description": "Model name passed to `codex exec --model`. Availability depends on your account, sign-in method, and Codex CLI version."
         },
@@ -113,7 +117,8 @@
             "high",
             "xhigh",
             "max",
-            "ultra"
+            "ultra",
+            "persistent"
           ],
           "enumDescriptions": [
             "Default (do not pass effort; use codex CLI/model default)",
@@ -121,8 +126,9 @@
             "Medium — balanced speed and reasoning depth (all listed models)",
             "High — greater reasoning depth (all listed models)",
             "Extra high — for difficult, multi-step work (all listed models)",
-            "Maximum reasoning depth (GPT-6 Astra, Sol, and Luna; GPT-5.6 Sol, Terra, and Luna only)",
-            "Maximum reasoning with automatic task delegation (GPT-6 Astra and Sol; GPT-5.6 Sol and Terra only)"
+            "Maximum reasoning depth (all listed models)",
+            "Maximum reasoning with automatic task delegation (all listed models except GPT-6 Luna and GPT-5.6 Luna)",
+            "Keep working on long-running tasks (GPT-6.3 Astra only)"
           ],
           "description": "Reasoning effort passed via `codex exec -c model_reasoning_effort=...`. Empty keeps codex CLI default."
         },
